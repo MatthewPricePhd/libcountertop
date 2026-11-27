@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"testing"
 	"time"
@@ -219,5 +220,23 @@ func TestReadyWaitsForTheDebuggingPort(t *testing.T) {
 	defer srv.Close()
 	if err := <-done; err != nil {
 		t.Fatalf("Ready returned %v once the port answered", err)
+	}
+}
+
+func TestTheEngineMakesNoBackgroundCallsToGoogle(t *testing.T) {
+	args := baseArgs(9222)
+	for _, want := range []string{
+		"--disable-background-networking", // GCM push (mtalk:5228), variations, list updates
+		"--disable-component-update",
+		"--disable-sync",
+		"--disable-domain-reliability",
+		"--disable-client-side-phishing-detection",
+		"--no-pings",
+		"--metrics-recording-only",
+		"--remote-debugging-port=9222",
+	} {
+		if !slices.Contains(args, want) {
+			t.Errorf("engine starts without %s", want)
+		}
 	}
 }

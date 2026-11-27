@@ -86,6 +86,27 @@ func Ready(ctx context.Context, port int) error {
 	}
 }
 
+// baseArgs are the flags every engine starts with. The quiet ones stop Chromium's own
+// background traffic to Google (GCM push on mtalk.google.com:5228, field-trial downloads,
+// list updates, pings, metrics upload): a LANovo display should talk only to the home.
+func baseArgs(port int) []string {
+	return []string{
+		"--remote-debugging-address=127.0.0.1",
+		"--remote-debugging-port=" + strconv.Itoa(port),
+		"--ozone-platform=wayland",
+		"--kiosk",
+		"--no-first-run",
+		"--disable-component-update",
+		"--disable-background-networking",
+		"--disable-sync",
+		"--disable-domain-reliability",
+		"--disable-client-side-phishing-detection",
+		"--no-pings",
+		"--metrics-recording-only",
+		"--disk-cache-size=" + strconv.Itoa(diskCache),
+	}
+}
+
 func session(ctx context.Context, o Options) error {
 	etc, err := writeEtc(filepath.Join(o.State, "etc"), o.Nameservers())
 	if err != nil {
@@ -100,15 +121,7 @@ func session(ctx context.Context, o Options) error {
 	if err := wipe(tmp, ""); err != nil {
 		return err
 	}
-	args := append([]string{
-		"--remote-debugging-address=127.0.0.1",
-		"--remote-debugging-port=" + strconv.Itoa(o.Port),
-		"--ozone-platform=wayland",
-		"--kiosk",
-		"--no-first-run",
-		"--disable-component-update",
-		"--disk-cache-size=" + strconv.Itoa(diskCache),
-	}, o.Args...)
+	args := append(baseArgs(o.Port), o.Args...)
 	p, err := payload.Start(payload.Command{
 		Path: filepath.Join(o.Root, "chromium.sh"),
 		Args: append(args, "about:blank"),

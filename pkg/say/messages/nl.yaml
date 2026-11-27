@@ -2594,6 +2594,7 @@ thermostat:
 timer:
   stop: Stop
 timerstyle:
+  split: Gesplitst
   banner: Banner
   bar: Balk
   corner: Hoek

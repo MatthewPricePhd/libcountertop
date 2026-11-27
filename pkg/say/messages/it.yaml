@@ -2596,6 +2596,7 @@ thermostat:
 timer:
   stop: Ferma
 timerstyle:
+  split: Diviso
   banner: Banner
   bar: Barra
   corner: Angolo

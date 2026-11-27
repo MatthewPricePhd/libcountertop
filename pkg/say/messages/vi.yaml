@@ -2596,6 +2596,7 @@ thermostat:
 timer:
   stop: Dừng
 timerstyle:
+  split: Chia màn hình
   banner: Banner
   bar: Thanh
   corner: Góc

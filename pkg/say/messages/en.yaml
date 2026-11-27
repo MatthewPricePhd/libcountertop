@@ -2607,6 +2607,10 @@ thermostat:
   unavailable: Unavailable
   waiting: Waiting for Home Assistant
 timer:
+  pause: "Pause"
+  paused: "Paused"
+  resume: "Resume"
+  up: "Time's up"
   stop: Stop
 timerstyle:
   banner: Banner

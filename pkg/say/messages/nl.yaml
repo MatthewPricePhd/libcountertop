@@ -2592,6 +2592,10 @@ thermostat:
   unavailable: Niet beschikbaar
   waiting: Wachten op Home Assistant
 timer:
+  pause: "Pauze"
+  paused: "Gepauzeerd"
+  resume: "Hervat"
+  up: "Tijd is om"
   stop: Stop
 timerstyle:
   split: Gesplitst
